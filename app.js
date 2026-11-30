@@ -215,7 +215,12 @@
     const last = state.logs.slice(-5).reverse();
     last.forEach(l => {
       const tr = document.createElement('tr');
-      tr.innerHTML = `<td>${l.name}</td><td>${l.level}</td><td>${Array.isArray(l.target)?l.target.join('-'):l.target}</td><td>${l.played}</td><td>${l.result}</td>`;
+      const values = [l.name, l.level, Array.isArray(l.target) ? l.target.join('-') : l.target, l.played, l.result];
+      values.forEach(value => {
+        const td = document.createElement('td');
+        td.textContent = String(value);
+        tr.appendChild(td);
+      });
       recentTableBody.appendChild(tr);
     });
 
